@@ -2,6 +2,8 @@
 
 A blazingly fast, modern development environment built from scratch with performance and developer experience in mind.
 
+![macOS Zellij workspace](assets/macos-zellij-workspace.png)
+
 ## Philosophy
 
 - **Speed First**: Shell loads in <50ms, every tool optimized for performance
@@ -91,15 +93,17 @@ stow -t ~/. zellij
 
 ### Screenshot-specific extras
 
-The custom `workspace` layout expects these optional Zellij plugins under
-`~/.local/share/zellij/plugins/`:
+The custom Zellij plugins used by the `workspace` layout are bundled under
+`zellij/.config/zellij/plugins/` and installed by the normal stow workflow:
 
 - `zjstatus-responsive.wasm`
 - `mate.wasm`
 
-The Agent Card also expects a personal portrait at
-`~/Pictures/102233016_p0-terminal.png`. These local assets are intentionally
-not included in the repository.
+See [THIRD_PARTY_NOTICES.md](zellij/.config/zellij/plugins/THIRD_PARTY_NOTICES.md)
+for upstream attribution, licenses, and checksums.
+
+The Agent Card portrait remains a personal asset loaded from
+`~/Pictures/102233016_p0-terminal.png`.
 
 ## Structure
 

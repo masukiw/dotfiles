@@ -3,7 +3,7 @@ layout {
         children
 
         pane size=1 borderless=true {
-            plugin location="file:~/.local/share/zellij/plugins/zjstatus-responsive.wasm" {
+            plugin location="file:~/.config/zellij/plugins/zjstatus-responsive.wasm" {
             format_left "{tabs}{mode}"
             format_center ""
             format_right "{command_application}{command_session}{command_uptime}{command_cpu}{command_memory}{command_battery}"
