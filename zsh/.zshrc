@@ -99,6 +99,11 @@ export EDITOR="nvim"
 export VISUAL="nvim"
 export SUDO_EDITOR="nvim"
 
+# --- Vi Mode ---
+bindkey -v
+bindkey -M viins 'jj' vi-cmd-mode
+export KEYTIMEOUT=10
+
 # --- Aliases ---
 # Modern replacements
 alias ls='eza -lh --group-directories-first --icons'
@@ -129,6 +134,9 @@ alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
 alias fv="fzf --preview 'bat --style=numbers --color=always {}' --bind 'enter:become(nvim {})'"
 
 # Zellij
+if [[ -x "$HOME/.local/bin/zellij-kitty" ]]; then
+  alias zellij="$HOME/.local/bin/zellij-kitty"
+fi
 alias z='zellij'
 alias zls='zellij list-sessions'
 alias za='zellij attach'
@@ -176,5 +184,13 @@ for keymap in emacs viins vicmd; do
   bindkey -M "$keymap" $'\e[1;3B' down-line-or-history
 done
 
-# bun completions
-[ -s "/Users/vladimir.shchedrin/.bun/_bun" ] && source "/Users/vladimir.shchedrin/.bun/_bun"
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# --- Claude Code (OpenRouter) ---
+export ANTHROPIC_BASE_URL="https://openrouter.ai/api/v1"
+# Set ANTHROPIC_API_KEY in a private, untracked shell file or secret manager.
+
+# 防止 zsh vi-mode 改变光标形状
+VI_MODE_SET_CURSOR=false

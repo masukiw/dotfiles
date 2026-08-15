@@ -38,7 +38,23 @@ All terminal-level keybindings use `Cmd` (macOS):
 
 ## Zellij Multiplexer
 
-**ALL keybindings use `Alt` (Option) modifier** - no conflicts with Neovim!
+**Primary controls use the tmux-compatible `Ctrl+B` prefix.** The existing `Alt` (Option) controls remain available as a secondary path.
+
+### tmux-compatible controls
+
+Press `Ctrl+B`, then:
+
+- `|` / `-` - Split right / down
+- `H/J/K/L` - Resize left / down / up / right (repeat while in prefix mode)
+- `h/j/k/l` or arrows - Move focus left / down / up / right
+- `c` - New tab; `n` / `p` / `b` - Next / previous tab
+- `0-9` - Go to a tab (`0` and `1` select the first tab)
+- `d` - Detach; `s` - Session manager
+- `x` - Close pane; `z` - Toggle fullscreen; `!` - Break pane into a tab
+- `[` - Scroll mode; `;` / `o` - Cycle panes; `,` - Rename tab
+- `P` - Pane actions; `w` - Tab actions; `Space` - Command menu; `Esc` / `Enter` - Cancel prefix mode
+
+### Alt controls
 
 ### Mode Switching
 - `Alt+G` - Lock mode (pass keys to terminal)

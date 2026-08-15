@@ -1,0 +1,12 @@
+#!/bin/zsh
+
+script_dir=${0:A:h}
+"$script_dir/agent-card-shell"
+
+# The card renderer exits after painting. Keep its pane alive so Zellij does
+# not replace it with an exited-process notice.
+trap 'exit 0' INT TERM HUP
+while true; do
+  sleep 86400 &
+  wait $!
+done

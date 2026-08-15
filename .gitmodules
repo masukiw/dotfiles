@@ -7,3 +7,6 @@
 [submodule "zsh/.zsh/custom/plugins/zsh-syntax-highlighting"]
 	path = zsh/.zsh/custom/plugins/zsh-syntax-highlighting
 	url = https://github.com/zsh-users/zsh-syntax-highlighting
+[submodule "ghostty/.config/ghostty/shaders"]
+	path = ghostty/.config/ghostty/shaders
+	url = https://github.com/sahaj-b/ghostty-cursor-shaders.git

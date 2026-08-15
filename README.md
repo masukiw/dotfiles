@@ -19,6 +19,8 @@ A blazingly fast, modern development environment built from scratch with perform
 | **History** | Atuin | SQLite-based, searchable, sync-able |
 | **Terminal** | Ghostty | Modern, GPU-accelerated, Zig-based |
 | **Multiplexer** | Zellij | Rust-based, better UX than tmux |
+| **File Manager** | Yazi | Fast terminal file management |
+| **System Info** | Fastfetch | Custom macOS agent card |
 | **Editor** | Neovim + LazyVim | Fast, extensible, modern plugins |
 | **Versions** | Mise | Rust-based asdf replacement |
 | **Git UI** | Lazygit | Fast TUI for git operations |
@@ -58,8 +60,8 @@ A blazingly fast, modern development environment built from scratch with perform
 
 ```bash
 # Clone with submodules
-git clone --recurse-submodules https://github.com/YOUR_USERNAME/dotfiles.git ~/dotfiles
-cd ~/dotfiles
+git clone --recurse-submodules https://github.com/masukiw/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
 
 # Run full setup
 sh ./scripts/install.sh
@@ -86,6 +88,18 @@ stow -t ~/. atuin
 stow -t ~/. ghostty
 stow -t ~/. zellij
 ```
+
+### Screenshot-specific extras
+
+The custom `workspace` layout expects these optional Zellij plugins under
+`~/.local/share/zellij/plugins/`:
+
+- `zjstatus-responsive.wasm`
+- `mate.wasm`
+
+The Agent Card also expects a personal portrait at
+`~/Pictures/102233016_p0-terminal.png`. These local assets are intentionally
+not included in the repository.
 
 ## Structure
 

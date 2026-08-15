@@ -1,0 +1,44 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.dotfiles/agent-card/image.ansi",
+    "width": 29,
+    "height": 20,
+    "padding": {
+      "right": 4
+    },
+    "printRemaining": false
+  },
+  "display": {
+    "color": "#8bd5ca",
+    "separator": "  ",
+    "key": {
+      "type": "string",
+      "width": 11
+    }
+  },
+  "modules": [
+    "title",
+    "separator",
+    {
+      "type": "custom",
+      "format": "System"
+    },
+    "os",
+    "kernel",
+    "uptime",
+    "shell",
+    "terminal",
+    {
+      "type": "custom",
+      "format": "Hardware"
+    },
+    "host",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk",
+    "colors"
+  ]
+}

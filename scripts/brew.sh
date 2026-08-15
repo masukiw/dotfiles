@@ -22,9 +22,12 @@ brew install ripgrep        # Modern grep
 brew install sd             # Modern sed
 brew install zoxide         # Smart cd
 brew install bottom         # Modern top
+brew install btop           # Resource monitor used by the Zellij launcher
 brew install procs          # Modern ps
 brew install dust           # Modern du
 brew install duf            # Modern df
+brew install fastfetch      # System information used by the agent card
+brew install yazi           # Terminal file manager
 
 echo 'Installing terminal & multiplexer...'
 brew install --cask ghostty  # Modern terminal

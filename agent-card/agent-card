@@ -1,0 +1,26 @@
+#!/bin/zsh
+
+script_dir=${0:A:h}
+
+if [[ -n "${ZELLIJ:-}" ]]; then
+  zellij_bin=${commands[zellij]:-$HOME/.local/bin/zellij}
+  tabs_json=$("$zellij_bin" action list-tabs --all --json 2>/dev/null)
+
+  existing_tab_id=$(print -r -- "$tabs_json" | jq -r '
+    [.[] | select(.name == "Agent Card") | .tab_id]
+    | first // empty
+  ' 2>/dev/null)
+  if [[ -n "$existing_tab_id" ]]; then
+    "$zellij_bin" action go-to-tab-by-id "$existing_tab_id"
+    exec "$zellij_bin" action override-layout \
+      "$HOME/.config/zellij/layouts/agent-card.kdl" \
+      --apply-only-to-active-tab
+  fi
+
+  exec "$zellij_bin" action new-tab \
+    --layout agent-card \
+    --name "Agent Card" \
+    --cwd "$PWD"
+fi
+
+exec "$script_dir/agent-card-shell"

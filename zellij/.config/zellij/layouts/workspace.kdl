@@ -1,0 +1,60 @@
+layout {
+    default_tab_template {
+        children
+
+        pane size=1 borderless=true {
+            plugin location="file:~/.local/share/zellij/plugins/zjstatus-responsive.wasm" {
+            format_left "{tabs}{mode}"
+            format_center ""
+            format_right "{command_application}{command_session}{command_uptime}{command_cpu}{command_memory}{command_battery}"
+            format_right_compact "{command_cpu}{command_memory}{command_battery}"
+            compact_right_breakpoint "120"
+            format_space "#[fg=#cad3f5,bg=#24273a]"
+            format_hide_on_overlength "true"
+            format_precedence "rlc"
+
+            hide_frame_for_single_pane "false"
+
+            mode_normal ""
+            mode_locked ""
+            mode_resize ""
+            mode_pane ""
+            mode_tab ""
+            mode_scroll ""
+            mode_session ""
+            mode_tmux "#[fg=#24273a,bg=#8aadf4,bold] TMUX #[fg=#cad3f5,bg=#24273a] h/j/k/l focus  %/| right  - down  c tab  n/p tabs  Space menu "
+
+            tab_normal "#[fg=#363a4f,bg=#24273a]#[fg=#cad3f5,bg=#363a4f] {index} {name} #[fg=#363a4f,bg=#24273a]"
+            tab_active "#[fg=#c6a0f6,bg=#24273a]#[fg=#24273a,bg=#c6a0f6,bold] {index} {name} #[fg=#c6a0f6,bg=#24273a]"
+            tab_normal_fullscreen "#[fg=#363a4f,bg=#24273a]#[fg=#cad3f5,bg=#363a4f] {index} {name} [] #[fg=#363a4f,bg=#24273a]"
+            tab_active_fullscreen "#[fg=#c6a0f6,bg=#24273a]#[fg=#24273a,bg=#c6a0f6,bold] {index} {name} [] #[fg=#c6a0f6,bg=#24273a]"
+            tab_normal_sync "#[fg=#363a4f,bg=#24273a]#[fg=#cad3f5,bg=#363a4f] {index} {name} <> #[fg=#363a4f,bg=#24273a]"
+            tab_active_sync "#[fg=#c6a0f6,bg=#24273a]#[fg=#24273a,bg=#c6a0f6,bold] {index} {name} <> #[fg=#c6a0f6,bg=#24273a]"
+
+            command_application_command "/bin/bash -lc '$HOME/.config/zellij/scripts/status.sh application'"
+            command_application_format "#[fg=#ed8796,bg=#24273a]#[fg=#24273a,bg=#ed8796] #[fg=#cad3f5,bg=#363a4f] {stdout} #[fg=#363a4f,bg=#24273a]"
+            command_application_interval "1"
+
+            command_cpu_command "/bin/bash -lc '$HOME/.config/zellij/scripts/status.sh cpu'"
+            command_cpu_format "#[fg=#eed49f,bg=#24273a]#[fg=#24273a,bg=#eed49f] #[fg=#cad3f5,bg=#363a4f] {stdout} #[fg=#363a4f,bg=#24273a]"
+            command_cpu_interval "2"
+
+            command_memory_command "/bin/bash -lc '$HOME/.config/zellij/scripts/status.sh memory'"
+            command_memory_format "#[fg=#eed49f,bg=#24273a]#[fg=#24273a,bg=#eed49f] #[fg=#cad3f5,bg=#363a4f] {stdout} #[fg=#363a4f,bg=#24273a]"
+            command_memory_interval "2"
+
+            command_session_command "/bin/bash -lc '$HOME/.config/zellij/scripts/status.sh session'"
+            command_session_format "#[fg=#a6da95,bg=#24273a]#[fg=#24273a,bg=#a6da95] #[fg=#cad3f5,bg=#363a4f] {stdout} #[fg=#363a4f,bg=#24273a]"
+            command_session_interval "1"
+
+            command_uptime_command "/bin/bash -lc '$HOME/.config/zellij/scripts/status.sh uptime'"
+            command_uptime_format "#[fg=#7dc4e4,bg=#24273a]#[fg=#24273a,bg=#7dc4e4]󰔟 #[fg=#cad3f5,bg=#363a4f] {stdout} #[fg=#363a4f,bg=#24273a]"
+            command_uptime_interval "30"
+
+            command_battery_command "/bin/bash -lc '$HOME/.config/zellij/scripts/status.sh battery'"
+            command_battery_format "#[fg=#b7bdf8,bg=#24273a]#[fg=#24273a,bg=#b7bdf8]󰂄 #[fg=#cad3f5,bg=#363a4f] {stdout} #[fg=#363a4f,bg=#24273a]"
+            command_battery_interval "15"
+            }
+        }
+    }
+}

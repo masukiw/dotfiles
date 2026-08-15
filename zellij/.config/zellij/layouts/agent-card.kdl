@@ -1,0 +1,8 @@
+layout {
+    pane split_direction="horizontal" {
+        pane name="Agent Card" command="/bin/zsh" size=17 borderless=true {
+            args "-lc" "exec \"$HOME/.dotfiles/agent-card/agent-card-pane\""
+        }
+        pane focus=true
+    }
+}

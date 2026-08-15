@@ -1,0 +1,77 @@
+#!/bin/zsh
+
+unset NO_COLOR
+
+script_dir=${0:A:h}
+fastfetch_bin=${commands[fastfetch]:-/opt/homebrew/bin/fastfetch}
+
+# Keep the full portrait and the information block as one centered panel.
+columns=${COLUMNS:-$(tput cols 2>/dev/null || print 80)}
+(( columns < 1 )) && columns=80
+logo_width=$(( columns - 55 ))
+(( logo_width > 22 )) && logo_width=22
+logo_height=$(( (logo_width * 58 + 99) / 100 ))
+panel_width=$(( logo_width + 55 ))
+left_padding=$(( (columns - panel_width) / 2 ))
+(( left_padding < 0 )) && left_padding=0
+
+lines=${LINES:-$(tput lines 2>/dev/null || print 24)}
+(( lines < 1 )) && lines=24
+panel_height=$logo_height
+(( panel_height < 11 )) && panel_height=11
+top_padding=1
+
+printf '\033[2J\033[H'
+for (( row = 0; row < top_padding; row++ )); do
+  print
+done
+
+if (( columns < 74 )); then
+  narrow_padding=$(( (columns - 50) / 2 ))
+  (( narrow_padding < 0 )) && narrow_padding=0
+  narrow_indent=${(l:$narrow_padding:: :)""}
+  "$fastfetch_bin" \
+    --config "$script_dir/window-fastfetch.jsonc" \
+    --logo-type none \
+    --pipe false \
+    | sed "s/^/${narrow_indent}/"
+  exit
+fi
+
+frame_left_column=$(( left_padding + 1 ))
+frame_right_column=$(( left_padding + panel_width ))
+frame_top_row=$(( top_padding + 1 ))
+frame_bottom_row=$(( top_padding + panel_height + 2 ))
+frame_inner_width=$(( panel_width - 2 ))
+frame_horizontal=${(l:$frame_inner_width::─:)""}
+
+printf '\033[%d;%dH\033[34m╭%s╮\033[0m' \
+  "$frame_top_row" "$frame_left_column" "$frame_horizontal"
+printf '\033[%d;1H' "$(( frame_top_row + 1 ))"
+
+info_column=$(( left_padding + logo_width + 4 ))
+info_indent=${(l:$info_column:: :)""}
+info_row=$(( top_padding + (panel_height - 11) / 2 + 2 ))
+prompt_row=$(( frame_bottom_row + 1 ))
+
+"$fastfetch_bin" \
+  --config "$script_dir/image-fastfetch.jsonc" \
+  --logo-width "$logo_width" \
+  --logo-height "$logo_height" \
+  --logo-padding-left "$(( left_padding + 2 ))"
+
+printf '\033[%d;1H' "$info_row"
+"$fastfetch_bin" \
+  --config "$script_dir/window-fastfetch.jsonc" \
+  --logo-type none \
+  --pipe false \
+  | sed "s/^/${info_indent}/"
+printf '\033[%d;1H' "$prompt_row"
+
+for (( row = frame_top_row + 1; row < frame_bottom_row; row++ )); do
+  printf '\033[%d;%dH\033[34m│\033[0m' "$row" "$frame_left_column"
+  printf '\033[%d;%dH\033[34m│\033[0m' "$row" "$frame_right_column"
+done
+printf '\033[%d;%dH\033[34m╰%s╯\033[0m' \
+  "$frame_bottom_row" "$frame_left_column" "$frame_horizontal"
+printf '\033[%d;1H' "$prompt_row"

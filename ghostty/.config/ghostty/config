@@ -3,6 +3,8 @@
 
 # Theme
 theme = Catppuccin Macchiato
+selection-background = #5b6078
+selection-foreground = #cad3f5
 
 # Font
 font-family = JetBrains Mono
@@ -17,6 +19,8 @@ window-theme = auto
 
 # Behavior
 mouse-hide-while-typing = true
+# Forward mouse events to terminal applications such as tmux.
+mouse-reporting = true
 clipboard-read = allow
 clipboard-write = allow
 clipboard-paste-protection = false
@@ -24,21 +28,31 @@ clipboard-paste-bracketed-safe = true
 
 # Shell integration
 shell-integration = detect
-shell-integration-features = cursor,sudo,title
+shell-integration-features = sudo,title
 
 # Cursor
 cursor-style = block
-cursor-style-blink = true
+cursor-style-blink = false
+custom-shader = shaders/cursor_tail.glsl
+custom-shader-animation = always
 
 # macOS specific
 macos-option-as-alt = left
-macos-titlebar-style = tabs
+macos-titlebar-style = hidden
 
 # Keybindings (macOS-friendly)
 keybind = cmd+backspace=text:\x15
 keybind = opt+backspace=text:\x17
 keybind = command+k=text:\x0c
 keybind = shift+enter=text:\x1b\r
+keybind = opt+w=unbind
+
+# Quick Terminal (Global summon - Cmd + Backslash)
+keybind = global:cmd+backslash=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-size = 50%
+quick-terminal-autohide = true
+quick-terminal-animation-duration = 0.15
 
 # Tab/Window management (don't conflict with Zellij)
 keybind = cmd+t=new_tab
@@ -69,5 +83,7 @@ scrollback-limit = 10000
 # Link handling
 link-url = true
 
-# Background opacity (1.0 = fully opaque, 0.0 = fully transparent)
-background-opacity = 1.0
+# Transparent background without macOS Glass material state changes.
+background-opacity = 0.76
+background-opacity-cells = false
+background-blur = false
