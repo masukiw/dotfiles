@@ -39,6 +39,7 @@ custom-shader-animation = always
 # macOS specific
 macos-option-as-alt = left
 macos-titlebar-style = hidden
+macos-window-shadow = false
 
 # Keybindings (macOS-friendly)
 keybind = cmd+backspace=text:\x15

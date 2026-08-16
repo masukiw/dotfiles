@@ -50,6 +50,8 @@ unstow_package "starship" "Starship prompt"
 unstow_package "atuin" "Atuin history"
 unstow_package "ghostty" "Ghostty terminal"
 unstow_package "zellij" "Zellij multiplexer"
+unstow_package "aerospace" "AeroSpace window manager"
+unstow_package "sketchybar" "SketchyBar status bar"
 unstow_package "tmux" "Tmux configuration"
 
 # Clean up cache and generated files

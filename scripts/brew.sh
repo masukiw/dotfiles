@@ -32,6 +32,8 @@ brew install yazi           # Terminal file manager
 echo 'Installing terminal & multiplexer...'
 brew install --cask ghostty  # Modern terminal
 brew install zellij         # Modern multiplexer
+brew install felixkratz/formulae/sketchybar
+brew install --cask nikitabobko/tap/aerospace
 
 echo 'Installing development tools...'
 brew install neovim
@@ -39,6 +41,7 @@ brew install fzf
 brew install gh
 brew install direnv         # Environment management
 brew install mise           # Modern asdf alternative
+brew install rust           # Builds the AeroSpace SketchyBar plugin
 
 echo 'Installing Git tools...'
 brew install git-delta      # Beautiful git diffs

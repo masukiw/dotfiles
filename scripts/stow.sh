@@ -58,6 +58,20 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo "✓ Zellij multiplexer configuration stowed"
 fi
 
+read -p "Do you want to stow AeroSpace? (recommended: y) " -n 1 -r
+echo
+if [[ $REPLY =~ ^[Yy]$ ]]; then
+    stow -t ~/. aerospace
+    echo "✓ AeroSpace configuration stowed"
+fi
+
+read -p "Do you want to stow SketchyBar? (recommended: y) " -n 1 -r
+echo
+if [[ $REPLY =~ ^[Yy]$ ]]; then
+    stow -t ~/. sketchybar
+    echo "✓ SketchyBar configuration stowed"
+fi
+
 # Optional: tmux (if you prefer it over zellij)
 read -p "Do you want to stow tmux? (optional, y/n) " -n 1 -r
 echo
@@ -68,4 +82,3 @@ fi
 
 echo ""
 echo "✓ Stow complete!"
-
