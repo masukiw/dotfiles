@@ -58,6 +58,13 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo "✓ Zellij multiplexer configuration stowed"
 fi
 
+read -p "Do you want to stow CNMPlayer's macOS CAVA integration? (optional, y/n) " -n 1 -r
+echo
+if [[ $REPLY =~ ^[Yy]$ ]]; then
+    stow -t ~/. cnmplayer
+    echo "✓ CNMPlayer CAVA integration stowed"
+fi
+
 read -p "Do you want to stow AeroSpace? (recommended: y) " -n 1 -r
 echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then

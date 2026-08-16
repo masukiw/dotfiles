@@ -32,6 +32,7 @@ brew install yazi           # Terminal file manager
 echo 'Installing terminal & multiplexer...'
 brew install --cask ghostty  # Modern terminal
 brew install zellij         # Modern multiplexer
+brew install cava           # Audio visualizer used by CNMPlayer
 brew install felixkratz/formulae/sketchybar
 brew install --cask nikitabobko/tap/aerospace
 

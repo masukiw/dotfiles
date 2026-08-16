@@ -156,6 +156,9 @@ alias zsh-bench='for i in {1..10}; do time zsh -i -c exit; done'
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
+# Use the macOS CoreAudio Tap for CNMPlayer's embedded CAVA visualizer.
+export TMPLAYER_CAVA="$HOME/.local/bin/cnmplayer-cava"
+
 # --- Auto-compile .zshrc ---
 if [[ ! -f ~/.zshrc.zwc ]] || [[ ~/.zshrc -nt ~/.zshrc.zwc ]]; then
   zcompile ~/.zshrc &>/dev/null &!

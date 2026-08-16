@@ -1,0 +1,39 @@
+#!/bin/sh
+
+set -u
+
+real_cava="${CNMPLAYER_CAVA_BIN:-}"
+if [ -z "$real_cava" ]; then
+  for candidate in /opt/homebrew/bin/cava /usr/local/bin/cava; do
+    if [ -x "$candidate" ]; then
+      real_cava="$candidate"
+      break
+    fi
+  done
+fi
+
+if [ ! -x "$real_cava" ]; then
+  echo "cnmplayer-cava: install cava with Homebrew first" >&2
+  exit 127
+fi
+
+if [ "${1-}" != "-p" ] || [ -z "${2-}" ] || [ ! -f "$2" ]; then
+  exec "$real_cava" "$@"
+fi
+
+source_config="$2"
+shift 2
+tap_config="$(mktemp "${TMPDIR:-/tmp}/cnmplayer-cava.XXXXXX")"
+
+awk '
+  /^\[input\][[:space:]]*$/ {
+    print
+    print "method = coreaudio"
+    print "source = tap"
+    next
+  }
+  { print }
+' "$source_config" > "$tap_config"
+
+mv "$tap_config" "$source_config"
+exec "$real_cava" -p "$source_config" "$@"
